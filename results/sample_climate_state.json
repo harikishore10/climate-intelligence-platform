@@ -1,0 +1,384 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-10 08:05:17.031682+00:00",
+    "location": "San Francisco",
+    "status": "FRESH",
+    "model_version": "1.0.0",
+    "created_at": "2026-08-10T08:05:17.031682+00:00"
+  },
+  "observation": {
+    "timestamp": "2026-08-10 08:05:17.031682+00:00",
+    "location": "San Francisco",
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "temperature": 22.4,
+    "humidity": 68.0,
+    "pressure": 1013.25,
+    "rainfall": 0.0,
+    "wind_speed": 14.5,
+    "wind_direction": 220.0,
+    "aqi": 42.0,
+    "pm25": 10.2,
+    "pm10": 22.0,
+    "soil_moisture": 0.28
+  },
+  "baseline": {
+    "overall": {
+      "temp_mean": 18.5,
+      "temp_std": 3.2,
+      "humidity_mean": 70.0,
+      "humidity_std": 8.5,
+      "rainfall_mean": 1.2,
+      "rainfall_std": 2.1
+    },
+    "monthly": {
+      "8": {
+        "temp_mean": 19.0,
+        "humidity_mean": 68.0
+      }
+    }
+  },
+  "forecast_24h": [
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 1,
+      "predicted_temperature": 22.7,
+      "predicted_humidity": 67.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 14.6,
+      "predicted_aqi": 42.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 2,
+      "predicted_temperature": 23.0,
+      "predicted_humidity": 67.2,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 14.7,
+      "predicted_aqi": 43.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 3,
+      "predicted_temperature": 23.3,
+      "predicted_humidity": 66.8,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 14.8,
+      "predicted_aqi": 43.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 4,
+      "predicted_temperature": 23.6,
+      "predicted_humidity": 66.4,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 14.9,
+      "predicted_aqi": 44.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 5,
+      "predicted_temperature": 23.9,
+      "predicted_humidity": 66.0,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.0,
+      "predicted_aqi": 44.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 6,
+      "predicted_temperature": 24.2,
+      "predicted_humidity": 65.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.1,
+      "predicted_aqi": 45.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 7,
+      "predicted_temperature": 24.5,
+      "predicted_humidity": 65.2,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.2,
+      "predicted_aqi": 45.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 8,
+      "predicted_temperature": 24.8,
+      "predicted_humidity": 64.8,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.3,
+      "predicted_aqi": 46.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 9,
+      "predicted_temperature": 25.1,
+      "predicted_humidity": 64.4,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.4,
+      "predicted_aqi": 46.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 10,
+      "predicted_temperature": 25.4,
+      "predicted_humidity": 64.0,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.5,
+      "predicted_aqi": 47.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 11,
+      "predicted_temperature": 25.7,
+      "predicted_humidity": 63.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.6,
+      "predicted_aqi": 47.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 12,
+      "predicted_temperature": 26.0,
+      "predicted_humidity": 63.2,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.7,
+      "predicted_aqi": 48.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 13,
+      "predicted_temperature": 25.7,
+      "predicted_humidity": 63.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.8,
+      "predicted_aqi": 48.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 14,
+      "predicted_temperature": 25.4,
+      "predicted_humidity": 64.0,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 15.9,
+      "predicted_aqi": 49.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 15,
+      "predicted_temperature": 25.1,
+      "predicted_humidity": 64.4,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.0,
+      "predicted_aqi": 49.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 16,
+      "predicted_temperature": 24.8,
+      "predicted_humidity": 64.8,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.1,
+      "predicted_aqi": 50.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 17,
+      "predicted_temperature": 24.5,
+      "predicted_humidity": 65.2,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.2,
+      "predicted_aqi": 50.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 18,
+      "predicted_temperature": 24.2,
+      "predicted_humidity": 65.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.3,
+      "predicted_aqi": 51.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 19,
+      "predicted_temperature": 23.9,
+      "predicted_humidity": 66.0,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.4,
+      "predicted_aqi": 51.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 20,
+      "predicted_temperature": 23.6,
+      "predicted_humidity": 66.4,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.5,
+      "predicted_aqi": 52.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 21,
+      "predicted_temperature": 23.3,
+      "predicted_humidity": 66.8,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.6,
+      "predicted_aqi": 52.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 22,
+      "predicted_temperature": 23.0,
+      "predicted_humidity": 67.2,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.7,
+      "predicted_aqi": 53.0
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 23,
+      "predicted_temperature": 22.7,
+      "predicted_humidity": 67.6,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.8,
+      "predicted_aqi": 53.5
+    },
+    {
+      "timestamp": "2026-08-10T08:05:17.031682+00:00",
+      "horizon_step": 24,
+      "predicted_temperature": 22.4,
+      "predicted_humidity": 68.0,
+      "predicted_rainfall": 0.0,
+      "predicted_wind_speed": 16.9,
+      "predicted_aqi": 54.0
+    }
+  ],
+  "anomaly_results": [
+    {
+      "feature": "temperature",
+      "current_value": 22.4,
+      "baseline_mean": 18.5,
+      "z_score": 1.22,
+      "is_anomaly": false
+    },
+    {
+      "feature": "humidity",
+      "current_value": 68.0,
+      "baseline_mean": 70.0,
+      "z_score": -0.24,
+      "is_anomaly": false
+    },
+    {
+      "feature": "rainfall",
+      "current_value": 0.0,
+      "baseline_mean": 1.2,
+      "z_score": -0.57,
+      "is_anomaly": false
+    },
+    {
+      "feature": "wind_speed",
+      "current_value": 14.5,
+      "baseline_mean": 12.0,
+      "z_score": 0.83,
+      "is_anomaly": false
+    },
+    {
+      "feature": "aqi",
+      "current_value": 42.0,
+      "baseline_mean": 35.0,
+      "z_score": 0.7,
+      "is_anomaly": false
+    }
+  ],
+  "risk_assessment": {
+    "timestamp": "2026-08-10T08:05:17.031682+00:00",
+    "overall_score": 22.5,
+    "overall_level": "LOW",
+    "explanation": "Overall climate risk is LOW. All parameters remain within normal operating ranges.",
+    "risks": {
+      "HeatRisk": {
+        "hazard": "Heat",
+        "score": 20.0,
+        "level": "LOW",
+        "contributing_factors": [
+          "temperature=22.4C"
+        ],
+        "explanation": "Temperatures are moderate."
+      },
+      "FloodRisk": {
+        "hazard": "Flood",
+        "score": 5.0,
+        "level": "LOW",
+        "contributing_factors": [
+          "rainfall=0.0mm"
+        ],
+        "explanation": "No active rainfall recorded."
+      },
+      "AirQualityRisk": {
+        "hazard": "AirQuality",
+        "score": 25.0,
+        "level": "LOW",
+        "contributing_factors": [
+          "aqi=42.0",
+          "pm25=10.2"
+        ],
+        "explanation": "Air quality is within healthy limits."
+      },
+      "StormRisk": {
+        "hazard": "Storm",
+        "score": 15.0,
+        "level": "LOW",
+        "contributing_factors": [
+          "wind_speed=14.5km/h"
+        ],
+        "explanation": "Mild breeze detected."
+      },
+      "DroughtRisk": {
+        "hazard": "Drought",
+        "score": 10.0,
+        "level": "LOW",
+        "contributing_factors": [
+          "soil_moisture=0.28"
+        ],
+        "explanation": "Adequate soil moisture retention."
+      }
+    }
+  },
+  "impact_assessment": {
+    "timestamp": "2026-08-10T08:05:17.031682+00:00",
+    "overall_impact_level": "LOW",
+    "summary": "Minimal operational impacts across municipal sectors under current baseline conditions.",
+    "impacts": [
+      {
+        "hazard": "Heat",
+        "sector": "Public Health",
+        "severity": "LOW",
+        "impact_description": "Low heat stress risk for general population.",
+        "contributing_drivers": [
+          "Temperature 22.4C"
+        ]
+      },
+      {
+        "hazard": "AirQuality",
+        "sector": "Public Health",
+        "severity": "LOW",
+        "impact_description": "Air quality safe for outdoor activities.",
+        "contributing_drivers": [
+          "AQI 42.0"
+        ]
+      },
+      {
+        "hazard": "Drought",
+        "sector": "Agriculture",
+        "severity": "LOW",
+        "impact_description": "Normal soil moisture levels support crop health.",
+        "contributing_drivers": [
+          "Soil moisture 0.28"
+        ]
+      }
+    ]
+  }
+}

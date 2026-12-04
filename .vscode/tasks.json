@@ -1,0 +1,122 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "test-forecasting-experiment",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"tests.test_forecasting_experiment",
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "test"
+		},
+		{
+			"label": "run-forecasting-experiment",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-c",
+				"from src.experiments.forecasting_evaluation import run_forecasting_experiment; run_forecasting_experiment()"
+			],
+			"isBackground": false,
+			"group": "none"
+		},
+		{
+			"label": "test-all",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-v"
+			],
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "test-multi-step-forecasting",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"tests.test_multi_step_forecasting",
+				"-v"
+			],
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "test-multi-step-forecasting-2",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"tests.test_multi_step_forecasting",
+				"-v"
+			],
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "run-forecasting-24h-experiment",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-c",
+				"from src.experiments.forecasting_24h_evaluation import run_recursive_24h_backtest; run_recursive_24h_backtest()"
+			],
+			"isBackground": false,
+			"group": "none"
+		},
+		{
+			"label": "test-all-after-24h",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-v"
+			],
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "test-all-final-24h",
+			"type": "shell",
+			"command": "C:\\Users\\senth\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+			"args": [
+				"-3",
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-v"
+			],
+			"isBackground": false,
+			"group": "test"
+		}
+	]
+}

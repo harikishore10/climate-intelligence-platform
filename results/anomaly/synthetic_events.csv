@@ -1,0 +1,5 @@
+kind,start,end,affected_fields,magnitude
+heat_wave,2024-04-10 14:00:00,2024-04-12 10:00:00,"temperature,humidity",6.8928429525952915
+rainfall_burst,2024-07-18 01:00:00,2024-07-19 15:00:00,"rainfall,humidity,soil_moisture",36.90696076890701
+heat_wave,2025-04-13 13:00:00,2025-04-16 02:00:00,"temperature,humidity",8.408074916199922
+rainfall_burst,2025-08-18 18:00:00,2025-08-19 19:00:00,"rainfall,humidity,soil_moisture",61.95254277703121

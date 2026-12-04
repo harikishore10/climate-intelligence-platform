@@ -1,0 +1,12 @@
+test_chronological_splitting_is_strict (tests.test_forecasting_experiment.ForecastingExperimentTests.test_chronological_splitting_is_strict) ... ok
+test_experiment_outputs_and_feature_importance (tests.test_forecasting_experiment.ForecastingExperimentTests.test_experiment_outputs_and_feature_importance) ... ok
+test_feature_importance_sorting (tests.test_forecasting_experiment.ForecastingExperimentTests.test_feature_importance_sorting) ... ok
+test_feature_leakage_checks_pass (tests.test_forecasting_experiment.ForecastingExperimentTests.test_feature_leakage_checks_pass) ... ok
+test_finite_metrics_are_returned (tests.test_forecasting_experiment.ForecastingExperimentTests.test_finite_metrics_are_returned) ... ok
+test_prediction_length_matches_test_set (tests.test_forecasting_experiment.ForecastingExperimentTests.test_prediction_length_matches_test_set) ... ok
+test_target_alignment_matches_next_hour (tests.test_forecasting_experiment.ForecastingExperimentTests.test_target_alignment_matches_next_hour) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 33.025s
+
+OK
