@@ -192,6 +192,13 @@ class RiskEngineTests(unittest.TestCase):
             self.assertIsInstance(hazard_risk.contributing_factors, dict)
             self.assertIsInstance(hazard_risk.explanation, str)
 
+    def test_empty_anomaly_frame_means_no_anomaly(self) -> None:
+        obs = {"timestamp": "2024-06-01 12:00:00", "temperature": 25.0, "humidity": 50.0, "rainfall": 0.0}
+        self.assertEqual(
+            calculate_risk(obs, baseline=self.baseline, anomaly_data=pd.DataFrame()),
+            calculate_risk(obs, baseline=self.baseline),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

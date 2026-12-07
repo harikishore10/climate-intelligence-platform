@@ -150,7 +150,7 @@ def classify_severity(
     abs_z = abs(z_score) if np.isfinite(z_score) else 0.0
     p99 = float(baseline_stats.get("p99", np.nan))
     p5 = float(baseline_stats.get("p5", np.nan))
-    extreme_percentile = (np.isfinite(p99) and observed_value >= p99) or (np.isfinite(p5) and observed_value <= p5)
+    extreme_percentile = (np.isfinite(p99) and observed_value > p99) or (np.isfinite(p5) and observed_value < p5)
 
     if abs_z >= 4.0 or (ml_anomaly_flag and extreme_percentile):
         return "CRITICAL"
@@ -184,8 +184,10 @@ def _stat_signal(
     deviation = float(observed_value - float(baseline_stats["mean"]))
     p5 = float(baseline_stats.get("p5", np.nan))
     p95 = float(baseline_stats.get("p95", np.nan))
-    percentile_flag = (np.isfinite(p5) and observed_value <= p5) or (np.isfinite(p95) and observed_value >= p95)
-    statistical_flag = (np.isfinite(z_score) and abs(z_score) >= zscore_threshold) or percentile_flag
+    # Strict bounds: in dry months rainfall has p5 == p95 == 0, so "<=" would flag every dry hour.
+    percentile_flag = (np.isfinite(p5) and observed_value < p5) or (np.isfinite(p95) and observed_value > p95)
+    # A p5/p95 band covers ~10% of normal hours per variable, so it informs severity but never triggers.
+    statistical_flag = np.isfinite(z_score) and abs(z_score) >= zscore_threshold
 
     return {
         "baseline_stats": {key: float(value) for key, value in baseline_stats.items()},
@@ -203,7 +205,11 @@ def detect_anomalies(
     variables: Sequence[str] = DEFAULT_STAT_VARIABLES,
     zscore_threshold: float = 2.5,
 ) -> pd.DataFrame:
-    """Combine baseline and ML anomaly signals into structured detections."""
+    """Combine baseline and ML anomaly signals into structured detections.
+
+    With a model bundle, a row is reported only when the Isolation Forest flags it and at
+    least one variable exceeds the z-score threshold. Without one, the z-score alone decides.
+    """
 
     if zscore_threshold <= 0:
         raise ValueError("zscore_threshold must be greater than zero")
@@ -227,6 +233,8 @@ def detect_anomalies(
     for index, row in frame.iterrows():
         timestamp = pd.Timestamp(row["timestamp"])
         row_ml_flag = bool(ml_flags[index])
+        if model_bundle is not None and not row_ml_flag:
+            continue
 
         variable_signals: list[dict[str, object]] = []
         for variable in variables:
@@ -243,15 +251,7 @@ def detect_anomalies(
             )
             variable_signals.append(signal)
 
-        stat_anomalies = [item for item in variable_signals if item["statistical_flag"]]
-        if stat_anomalies:
-            chosen = stat_anomalies
-        elif row_ml_flag and variable_signals:
-            chosen = [max(variable_signals, key=lambda item: abs(float(item["z_score"])) if np.isfinite(float(item["z_score"])) else -1.0)]
-        else:
-            chosen = []
-
-        for item in chosen:
+        for item in (signal for signal in variable_signals if signal["statistical_flag"]):
             baseline_stats = item["baseline_stats"]
             z_score = float(item["z_score"])
             percentile_flag = bool(item["percentile_flag"])
@@ -343,7 +343,7 @@ def run_anomaly_evaluation(results_dir: str | Path = Path("results") / "anomaly"
     baseline = calculate_baseline(clean_df)
     model_bundle = train_isolation_forest(clean_df)
 
-    detections = detect_anomalies(clean_df, baseline, model_bundle=model_bundle, variables=DEFAULT_STAT_VARIABLES, zscore_threshold=2.3)
+    detections = detect_anomalies(clean_df, baseline, model_bundle=model_bundle, variables=DEFAULT_STAT_VARIABLES)
     metrics = evaluate_anomaly_detection(detections, dataset.anomaly_events, clean_df["timestamp"])
 
     output_dir = Path(results_dir)

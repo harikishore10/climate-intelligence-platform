@@ -133,6 +133,19 @@ class AnomalyTests(unittest.TestCase):
         self.assertGreaterEqual(metrics["recall"], 0.0)
         self.assertLessEqual(metrics["recall"], 1.0)
 
+    def test_dry_hours_are_not_rainfall_anomalies(self) -> None:
+        # Regression: rainfall p5 == p95 == 0 in dry months used to flag every dry hour.
+        for model_bundle in (None, self.model_bundle):
+            detections = detect_anomalies(self.clean_df, self.baseline, model_bundle)
+            dry = (detections["variable"] == "rainfall") & (detections["observed_value"] == 0.0)
+            self.assertEqual(int(dry.sum()), 0)
+
+    def test_detector_meets_precision_and_recall_floor(self) -> None:
+        detections = detect_anomalies(self.clean_df, self.baseline, self.model_bundle)
+        metrics = evaluate_anomaly_detection(detections, self.synthetic.anomaly_events, self.clean_df["timestamp"])
+        self.assertGreaterEqual(metrics["precision"], 0.35)
+        self.assertGreaterEqual(metrics["recall"], 0.65)
+
 
 if __name__ == "__main__":
     unittest.main()

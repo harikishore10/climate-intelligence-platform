@@ -146,7 +146,8 @@ Pre-computed evaluation outputs are stored in `results/`:
 - **24-Hour Recursive Temperature Backtest** (`results/forecasting_24h/metrics.json`, `2,616` prediction rows):
   - **Overall**: MAE `0.662`, RMSE `0.829`, R² `0.908`
 - **Anomaly Detection** (`results/anomaly/metrics.json`):
-  - **Isolation Forest**: Recall `0.994` (`TP: 171`, `FN: 1`, `FP: 17,339`)
+  - **Isolation Forest + Z-score (|z| ≥ 2.5)**: Precision `0.430`, Recall `0.744`, F1 `0.545` (`TP: 128`, `FN: 44`, `FP: 170`)
+  - Measured in-sample on synthetic data with injected events, not on real-world labelled anomalies.
 
 Re-run the evaluation experiments:
 

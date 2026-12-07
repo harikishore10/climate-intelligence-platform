@@ -199,13 +199,13 @@ class TestLiveModelIntegration(unittest.TestCase):
             "longitude": 77.59,
             "current_weather": {
                 "time": now.isoformat(),
-                "temperature": 25.0,
+                "temperature": 48.0,
                 "windspeed": 5.0,
                 "winddirection": 180.0,
             },
             "hourly": {
                 "time": [now.isoformat()],
-                "relative_humidity_2m": [60.0],
+                "relative_humidity_2m": [10.0],
                 "surface_pressure": [1010.0],
                 "rain": [0.0],
             },

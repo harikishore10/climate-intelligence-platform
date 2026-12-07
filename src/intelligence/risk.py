@@ -387,7 +387,8 @@ def calculate_risk(
     timestamp_str = _parse_timestamp(obs_dict.get("timestamp"))
 
     anomaly_dict: Optional[Dict[str, Any]] = None
-    if anomaly_data is not None:
+    # An empty frame means "no anomalies detected", which is a normal result.
+    if anomaly_data is not None and not (isinstance(anomaly_data, pd.DataFrame) and anomaly_data.empty):
         anomaly_dict = _extract_dict(anomaly_data) if not isinstance(anomaly_data, dict) else dict(anomaly_data)
 
     forecast_dict: Optional[Dict[str, Any]] = None
