@@ -33,7 +33,7 @@ Unified ClimateState (src/intelligence/climate_state.py)
         │
         ├──► FastAPI REST Service (src/api/app.py)  [/api/v1/*]
         ├──► 3D Digital Earth UI (src/frontend/app.py)  [Streamlit + globe.gl + NASA EONET]
-        └──► Multi-Page Analytics UI (New folder/app.py)  [10-page Streamlit dashboard]
+        └──► Multi-Page Analytics UI (dashboard/app.py)  [10-page Streamlit dashboard]
 ```
 
 ---
@@ -50,7 +50,7 @@ Unified ClimateState (src/intelligence/climate_state.py)
   - Translates hazard levels into actionable sector impact advisories.
 - **Two Frontend Experiences**:
   - **Global Climate Digital Earth** (`src/frontend/app.py`): 3D `globe.gl` interactive Earth visualization with NASA EONET live natural event markers, layer toggles, and intelligence panels.
-  - **Climate Intelligence Dashboard** (`New folder/app.py`): 10-page Streamlit app (`Overview`, `Live Monitoring`, `Trends`, `Anomalies`, `Forecast`, `Risk Center`, `Impact`, `Outlook`, `AI Climate Analyst`, `System Health`) with offline/demo fixture fallback.
+  - **Climate Intelligence Dashboard** (`dashboard/app.py`): 10-page Streamlit app (`Overview`, `Live Monitoring`, `Trends`, `Anomalies`, `Forecast`, `Risk Center`, `Impact`, `Outlook`, `AI Climate Analyst`, `System Health`) with offline/demo fixture fallback.
 
 ---
 
@@ -69,7 +69,7 @@ Unified ClimateState (src/intelligence/climate_state.py)
 │   ├── ml/                          # XGBoost forecasting & Isolation Forest anomaly models
 │   ├── pipeline/                    # LiveClimatePipeline, HistoricalBuffer, scheduler
 │   └── schemas/                     # Canonical ClimateRecord schema
-├── New folder/                      # 10-page Climate Intelligence Streamlit dashboard
+├── dashboard/                       # 10-page Climate Intelligence Streamlit dashboard
 │   ├── app.py
 │   ├── config.py
 │   ├── requirements.txt
@@ -77,7 +77,8 @@ Unified ClimateState (src/intelligence/climate_state.py)
 │   ├── pages/                       # 10 Streamlit view modules
 │   └── ui/                          # Shared styling, charts, and UI components
 ├── results/                         # Saved model bundles (.pkl), metrics, and sample state
-└── tests/                           # Unit and integration test suite
+├── tests/                           # Unit and integration test suite
+└── requirements.txt                 # All dependencies
 ```
 
 ---
@@ -90,13 +91,9 @@ Unified ClimateState (src/intelligence/climate_state.py)
 
 ### 2. Install Dependencies
 
-Core packages used across the backend, ML pipeline, and Streamlit frontends:
-
 ```bash
-pip install fastapi uvicorn httpx streamlit plotly pandas numpy scikit-learn xgboost scipy requests matplotlib
+pip install -r requirements.txt
 ```
-
-*(You can also reference `New folder/requirements.txt` for the dashboard dependencies.)*
 
 ### 3. Run the FastAPI Backend
 
@@ -115,7 +112,7 @@ streamlit run src/frontend/app.py
 
 **Option B — 10-Page Climate Intelligence Dashboard:**
 ```bash
-streamlit run "New folder/app.py"
+streamlit run dashboard/app.py
 ```
 
 > **Note:** Both frontends default to `http://127.0.0.1:8000` and automatically fall back to `results/sample_climate_state.json` (or offline fixture mode) when the backend is unavailable.

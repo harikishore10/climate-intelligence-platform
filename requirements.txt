@@ -1,0 +1,16 @@
+# Backend, ML pipeline and both Streamlit frontends
+fastapi
+uvicorn
+httpx
+streamlit>=1.35.0
+plotly>=5.20.0
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+scipy>=1.11.0
+requests>=2.31.0
+matplotlib
+
+# Tests
+pytest
