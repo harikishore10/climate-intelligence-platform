@@ -17,9 +17,9 @@ from unittest.mock import patch, MagicMock
 import sys
 import os
 
-# Add New folder to path so we can import its modules
+# Add dashboard to path so we can import its modules
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_NF_PATH = _REPO_ROOT / "New folder"
+_NF_PATH = _REPO_ROOT / "dashboard"
 sys.path.insert(0, str(_NF_PATH))
 sys.path.insert(0, str(_REPO_ROOT))
 
@@ -150,7 +150,7 @@ DEGRADED_CLIMATE_STATE = {
 
 # ── api_client tests ──────────────────────────────────────────────────────────
 class TestApiClient:
-    """Tests for New folder/data/api_client.py."""
+    """Tests for dashboard/data/api_client.py."""
 
     def test_fetch_fallback_when_offline_mode(self, tmp_path):
         """Offline mode should load fallback fixture instead of calling API."""
